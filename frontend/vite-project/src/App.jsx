@@ -9,8 +9,8 @@ import SubscriptionList from "./SubscriptionList.jsx";
 import Tempsublist from "./Tempsublist.jsx";
 import Reports from "./reports.jsx";
 
-import DashboardLayout from "./DashboardLayout.jsx";
-import DashboardHome from "./DashboardHome.jsx";
+import DashboardLayout from "./dashboardlayout.jsx";
+import DashboardHome from "./dashboardhome.jsx";
 
 import "./Tempsublist.css";
 
