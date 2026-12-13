@@ -1,0 +1,11 @@
+.MuiTypography-root,
+.MuiButton-root,
+.MuiTable-root,
+.MuiInputBase-root {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+}
+
+.MuiPaper-root,
+.MuiCard-root {
+  box-shadow: none !important;
+}
