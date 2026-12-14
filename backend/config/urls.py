@@ -17,11 +17,12 @@ Including another URLconf
 
 
 from django.contrib import admin
-from django.urls import path, include
-from subscriptions.views import subscription_list
+from django.urls import include, path
+from subscriptions.views import health_check, subscription_list
 
 urlpatterns = [
-    path('', subscription_list, name='home'),
-    path('admin/', admin.site.urls),
-    path('api/', include('subscriptions.urls')),
-] 
+    path("", subscription_list, name="home"),
+    path("health/", health_check, name="health_check"),
+    path("admin/", admin.site.urls),
+    path("api/", include("subscriptions.urls")),
+]

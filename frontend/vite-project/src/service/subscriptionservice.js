@@ -1,45 +1,44 @@
 
-const API_URL = "http://127.0.0.1:8000/api/subscriptions/";
+const API_BASE_URL = (
+    import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000"
+).replace(/\/+$/, "");
+const SUBSCRIPTIONS_URL = `${API_BASE_URL}/api/subscriptions/`;
 
-export async function getSubscriptions() {
+async function readResponse(response) {
+    const body = await response.text();
+    let data;
+
     try {
-        const response = await fetch(API_URL);
-
-        if (!response.ok) {
-            const errorData = await response.json();
-            console.error("GET Backend Error:", errorData);
-            throw new Error("Failed to fetch subscriptions");
-        }
-
-        return await response.json();
-
-    } catch (error) {
-        console.error("GET API Error:", error);
-        throw error;
+        data = body ? JSON.parse(body) : null;
+    } catch {
+        throw new Error(`Backend returned an invalid response (${response.status}).`);
     }
+
+    if (!response.ok) {
+        const detail = data && typeof data === "object" ? data.detail : null;
+        throw new Error(
+            typeof detail === "string"
+                ? detail
+                : `Request failed with status ${response.status}.`
+        );
+    }
+
+    return data;
 }
 
-// POST: Save subscription into PostgreSQL
+export async function getSubscriptions() {
+    const response = await fetch(SUBSCRIPTIONS_URL);
+    return readResponse(response);
+}
+
 export async function addSubscription(subscriptionData) {
-    try {
-        const response = await fetch(API_URL, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify(subscriptionData),
-        });
+    const response = await fetch(SUBSCRIPTIONS_URL, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify(subscriptionData),
+    });
 
-        if (!response.ok) {
-            const errorData = await response.json();
-            console.error("POST Backend Error:", errorData);
-            throw new Error("Failed to save subscription");
-        }
-
-        return await response.json();
-
-    } catch (error) {
-        console.error("POST API Error:", error);
-        throw error;
-    }
+    return readResponse(response);
 }
