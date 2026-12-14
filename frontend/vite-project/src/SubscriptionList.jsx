@@ -183,7 +183,7 @@ function SubscriptionList() {
 
           <TableHead>
             <TableRow sx={{ backgroundColor: "#f7f7f8" }}>
-              {["ID", "Subscription Name", "Amount", "Starting Date", "Validity", "End Date", "Remaining Days", "Expiry Status"].map((label) => (
+              {["S.No.", "Subscription Name", "Amount", "Starting Date", "Validity", "End Date", "Remaining Days", "Expiry Status"].map((label) => (
                 <TableCell key={label} sx={{ borderBottom: "1px solid #dddddf", fontSize: 11, textTransform: "uppercase", letterSpacing: "0.08em", color: "#707070" }}>{label}</TableCell>
               ))}
             </TableRow>
@@ -191,7 +191,7 @@ function SubscriptionList() {
 
           <TableBody>
 
-            {subscriptions.map((item) => {
+            {subscriptions.map((item, index) => {
 
               const days = Number(item.remaining_days);
               const expiry = getExpiryInfo(days);
@@ -203,7 +203,7 @@ function SubscriptionList() {
                   hover
                 >
 
-                  <TableCell>{item.id}</TableCell>
+                  <TableCell>{index + 1}</TableCell>
 
                   <TableCell>
                     <Typography fontWeight="medium">

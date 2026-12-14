@@ -18,7 +18,7 @@ def subscription_list(request):
         Subscription.objects.filter(
             end_date__lt=timezone.localdate() - timedelta(days=1),
         ).delete()
-        subscriptions = Subscription.objects.all().order_by("created_at", "id")
+        subscriptions = Subscription.objects.all().order_by("id")
         serializer = SubscriptionSerializer(subscriptions, many=True)
         return Response(serializer.data)
 

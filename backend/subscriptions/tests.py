@@ -31,23 +31,23 @@ class SubscriptionApiTests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
         self.assertEqual(response.data["subscription_name"], "Test subscription")
 
-    def test_list_subscriptions_orders_oldest_first(self):
-        older = Subscription.objects.create(
-            subscription_name="Older subscription",
+    def test_list_subscriptions_orders_by_id_ascending(self):
+        first = Subscription.objects.create(
+            subscription_name="First subscription",
             amount="12.50",
             starting_date="2026-01-01",
             validity_months=12,
             end_date="2027-01-01",
         )
         Subscription.objects.create(
-            subscription_name="Newer subscription",
+            subscription_name="Second subscription",
             amount="12.50",
             starting_date="2026-01-01",
             validity_months=12,
             end_date="2027-01-01",
         )
-        Subscription.objects.filter(pk=older.pk).update(
-            created_at=timezone.now() - timedelta(days=1)
+        Subscription.objects.filter(pk=first.pk).update(
+            created_at=timezone.now() + timedelta(days=1)
         )
 
         response = self.client.get(reverse("subscription_list"))
@@ -55,7 +55,7 @@ class SubscriptionApiTests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(
             [item["subscription_name"] for item in response.data],
-            ["Older subscription", "Newer subscription"],
+            ["First subscription", "Second subscription"],
         )
 
     def test_list_deletes_expired_subscriptions_after_one_day(self):
