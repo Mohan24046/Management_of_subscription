@@ -119,6 +119,11 @@ function SubscriptionList() {
     };
   };
 
+  const expiringSubscriptions = subscriptions.filter((item) => {
+    const days = Number(item.remaining_days);
+    return days >= 0 && days <= 5;
+  });
+
   if (loading) {
     return (
       <Container sx={{ mt: 5, textAlign: "center" }}>
@@ -150,6 +155,28 @@ function SubscriptionList() {
       </Box>
 
       <Container maxWidth={false} sx={{ px: { xs: 2, md: 4 } , pt: 4, pb: 5 }}>
+      {expiringSubscriptions.length > 0 && (
+        <Box sx={{ mb: 3 }}>
+          {expiringSubscriptions.map((item) => {
+            const days = Number(item.remaining_days);
+
+            return (
+              <Alert
+                key={item.id}
+                severity={days === 0 ? "error" : "warning"}
+                sx={{ mb: 1 }}
+              >
+                <b>{item.subscription_name}</b>
+
+                {days === 0
+                  ? " subscription expires today!"
+                  : ` subscription expires in ${days} day(s)!`}
+              </Alert>
+            );
+          })}
+        </Box>
+      )}
+
       <Paper elevation={0} sx={{ overflowX: "auto", border: "1px solid #dddddf", borderRadius: 0 }}>
 
         <Table sx={{ minWidth: 1000 }}>
@@ -260,36 +287,6 @@ function SubscriptionList() {
 
         </Table>
       </Paper>
-
-      {/* Expiry warning messages */}
-
-      <Box sx={{ mt: 3 }}>
-
-        {subscriptions
-          .filter((item) => {
-            const days = Number(item.remaining_days);
-            return days >= 0 && days <= 5;
-          })
-          .map((item) => {
-
-            const days = Number(item.remaining_days);
-
-            return (
-              <Alert
-                key={item.id}
-                severity={days === 0 ? "error" : "warning"}
-                sx={{ mb: 1 }}
-              >
-                <b>{item.subscription_name}</b>
-
-                {days === 0
-                  ? " subscription expires today!"
-                  : ` subscription expires in ${days} day(s)!`}
-              </Alert>
-            );
-          })}
-
-      </Box>
       </Container>
     </Box>
   );

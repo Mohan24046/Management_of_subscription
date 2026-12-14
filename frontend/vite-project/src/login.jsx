@@ -34,23 +34,24 @@ function Login() {
   return (
     <Box
       sx={{
-        minHeight: "100vh",
+        minHeight: { xs: "100svh", md: "100vh" },
         display: "flex",
+        flexDirection: { xs: "column", md: "row" },
         background: "#f7f7f8",
         p: { xs: 2, md: 0 }
       }}
     >
-      <Box sx={{ width: { xs: "100%", md: "44%" }, minHeight: { xs: "auto", md: "100vh" }, display: "flex", flexDirection: "column", justifyContent: "space-between", p: { xs: 3, md: 5 }, borderRight: { md: "1px solid #dddddf" } }}>
+      <Box sx={{ width: { xs: "100%", md: "44%" }, minHeight: { xs: "auto", md: "100vh" }, display: "flex", flexDirection: "column", justifyContent: { xs: "flex-start", md: "space-between" }, p: { xs: 1, md: 5 }, borderRight: { md: "1px solid #dddddf" } }}>
         <Typography sx={{ fontSize: 20, fontWeight: 800, letterSpacing: "-0.04em" }}>WE GROW</Typography>
-        <Box sx={{ my: { xs: 8, md: 0 } }}>
-          <Typography sx={{ fontSize: { xs: 46, md: 76 }, lineHeight: 0.92, fontWeight: 800, letterSpacing: "-0.07em" }}>
+        <Box sx={{ my: { xs: 3, md: 0 } }}>
+          <Typography sx={{ fontSize: { xs: 38, sm: 46, md: 76 }, lineHeight: 0.98, fontWeight: 800, letterSpacing: "-0.07em" }}>
             Subscription<br />management
           </Typography>
         </Box>
         <Typography sx={{ fontSize: 11, color: "#707070", letterSpacing: "0.08em" }}>WE GROW / 2026</Typography>
       </Box>
 
-      <Box sx={{ width: { xs: "100%", md: "56%" }, minHeight: { xs: "auto", md: "100vh" }, display: "flex", alignItems: "center", justifyContent: "center", px: { xs: 1, md: 4 } }}>
+      <Box sx={{ width: { xs: "100%", md: "56%" }, minHeight: { xs: "auto", md: "100vh" }, display: "flex", alignItems: "center", justifyContent: "center", px: { xs: 0, md: 4 }, py: { xs: 2, md: 0 } }}>
       <Card
         elevation={0}
         sx={{
@@ -61,7 +62,7 @@ function Login() {
           backgroundColor: "#ffffff"
         }}
       >
-        <CardContent sx={{ p: { xs: 3, sm: 5 } }}>
+        <CardContent sx={{ p: { xs: 2.5, sm: 5 } }}>
 
           {/* Heading */}
           <Typography sx={{ mb: 1, fontSize: 34, fontWeight: 800, letterSpacing: "-0.05em" }}>
@@ -87,12 +88,14 @@ function Login() {
               onChange={(e) => setEmail(e.target.value)}
               required
               sx={{ mb: 2.5 }}
-              InputProps={{
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <EmailOutlinedIcon color="action" />
-                  </InputAdornment>
-                )
+              slotProps={{
+                input: {
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <EmailOutlinedIcon color="action" />
+                    </InputAdornment>
+                  )
+                }
               }}
             />
 
@@ -108,12 +111,14 @@ function Login() {
               onChange={(e) => setPassword(e.target.value)}
               required
               sx={{ mb: 1 }}
-              InputProps={{
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <LockOutlinedIcon color="action" />
-                  </InputAdornment>
-                )
+              slotProps={{
+                input: {
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <LockOutlinedIcon color="action" />
+                    </InputAdornment>
+                  )
+                }
               }}
             />
 
@@ -161,8 +166,7 @@ function Login() {
             variant="caption"
             color="text.secondary"
             display="block"
-            textAlign="center"
-            sx={{ mt: 4 }}
+            sx={{ mt: 4, textAlign: "center" }}
           >
             © 2026 We Grow
           </Typography>

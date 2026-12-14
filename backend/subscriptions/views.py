@@ -1,4 +1,5 @@
 from django.db import DatabaseError, connection
+from django.utils import timezone
 from rest_framework import status
 from rest_framework.decorators import api_view, parser_classes
 from rest_framework.parsers import JSONParser
@@ -12,7 +13,11 @@ from .serializers import SubscriptionSerializer
 @parser_classes([JSONParser])
 def subscription_list(request):
     if request.method == "GET":
-        subscriptions = Subscription.objects.all().order_by("-created_at")
+        Subscription.objects.filter(
+            auto_delete_eligible=True,
+            end_date__lt=timezone.localdate(),
+        ).delete()
+        subscriptions = Subscription.objects.all().order_by("created_at", "id")
         serializer = SubscriptionSerializer(subscriptions, many=True)
         return Response(serializer.data)
 
