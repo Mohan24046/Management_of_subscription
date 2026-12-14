@@ -1,3 +1,5 @@
+from datetime import timedelta
+
 from django.db import DatabaseError, connection
 from django.utils import timezone
 from rest_framework import status
@@ -14,8 +16,7 @@ from .serializers import SubscriptionSerializer
 def subscription_list(request):
     if request.method == "GET":
         Subscription.objects.filter(
-            auto_delete_eligible=True,
-            end_date__lt=timezone.localdate(),
+            end_date__lt=timezone.localdate() - timedelta(days=1),
         ).delete()
         subscriptions = Subscription.objects.all().order_by("created_at", "id")
         serializer = SubscriptionSerializer(subscriptions, many=True)

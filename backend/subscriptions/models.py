@@ -9,7 +9,6 @@ class Subscription(models.Model):
     validity_months = models.IntegerField()
     end_date = models.DateField()
     created_at = models.DateTimeField(auto_now_add=True)
-    auto_delete_eligible = models.BooleanField(default=True)
 
     def __str__(self):
         return self.subscription_name

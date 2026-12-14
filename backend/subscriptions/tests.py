@@ -58,22 +58,21 @@ class SubscriptionApiTests(APITestCase):
             ["Older subscription", "Newer subscription"],
         )
 
-    def test_list_deletes_newly_expired_but_preserves_existing_expired(self):
+    def test_list_deletes_expired_subscriptions_after_one_day(self):
         today = timezone.localdate()
-        newly_expired = Subscription.objects.create(
-            subscription_name="Newly expired",
+        expired_past_grace_period = Subscription.objects.create(
+            subscription_name="Expired past grace period",
             amount="12.50",
             starting_date=today - timedelta(days=30),
             validity_months=1,
-            end_date=today - timedelta(days=1),
+            end_date=today - timedelta(days=2),
         )
-        existing_expired = Subscription.objects.create(
-            subscription_name="Existing expired",
+        expired_within_grace_period = Subscription.objects.create(
+            subscription_name="Expired within grace period",
             amount="12.50",
             starting_date=today - timedelta(days=30),
             validity_months=1,
             end_date=today - timedelta(days=1),
-            auto_delete_eligible=False,
         )
         expires_today = Subscription.objects.create(
             subscription_name="Expires today",
@@ -86,12 +85,16 @@ class SubscriptionApiTests(APITestCase):
         response = self.client.get(reverse("subscription_list"))
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertFalse(Subscription.objects.filter(pk=newly_expired.pk).exists())
-        self.assertTrue(Subscription.objects.filter(pk=existing_expired.pk).exists())
+        self.assertFalse(
+            Subscription.objects.filter(pk=expired_past_grace_period.pk).exists()
+        )
+        self.assertTrue(
+            Subscription.objects.filter(pk=expired_within_grace_period.pk).exists()
+        )
         self.assertTrue(Subscription.objects.filter(pk=expires_today.pk).exists())
         self.assertEqual(
             [item["subscription_name"] for item in response.data],
-            ["Existing expired", "Expires today"],
+            ["Expired within grace period", "Expires today"],
         )
 
     def test_health_check_confirms_database_connection(self):
